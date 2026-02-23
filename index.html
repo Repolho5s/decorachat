@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DecorChat 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #ffb6f9, #c3b6ff);
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      color: white;
+    }
+    #chat {
+      background: white;
+      height: 300px;
+      overflow-y: auto;
+      border-radius: 15px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      width: 60%;
+    }
+    button {
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: none;
+      background: #ff69b4;
+      color: white;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>💬 DecorChat 💖</h1>
+
+<div id="chat"></div>
+
+<input type="text" id="username" placeholder="Seu nome">
+<br><br>
+<input type="text" id="message" placeholder="Digite sua mensagem">
+<button onclick="sendMessage()">Enviar</button>
+
+<script>
+  function sendMessage() {
+    var user = document.getElementById("username").value;
+    var msg = document.getElementById("message").value;
+
+    if(user === "" || msg === "") return;
+
+    var chat = document.getElementById("chat");
+    chat.innerHTML += "<p><strong>" + user + ":</strong> " + msg + "</p>";
+
+    document.getElementById("message").value = "";
+    chat.scrollTop = chat.scrollHeight;
+  }
+</script>
+
+</body>
+</html>
